@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flavor Frenzy 小熊防御塔图鉴 | 甜点塔防资料站</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FFF8F1',
+            frosting: '#FFFDFB',
+            cocoa: '#3D2314',
+            cocoaSoft: '#6E4C3A',
+            strawberry: '#FF7AA2',
+            berry: '#E05780',
+            matcha: '#5BB07A',
+            caramel: '#F4A261',
+            taro: '#9B7EDE',
+            blueberry: '#5B9BD5',
+            mint: '#DDF5E6',
+            butter: '#FFEEDB',
+            popsicle: '#38B2AC',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans SC', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            pastry: '0 8px 24px -6px rgba(61, 35, 20, 0.10), 0 2px 6px -1px rgba(61, 35, 20, 0.05)',
+            cardHover: '0 16px 32px -8px rgba(224, 87, 128, 0.18), 0 4px 12px -2px rgba(61, 35, 20, 0.08)',
+            pill: '0 2px 0 rgba(61, 35, 20, 0.10)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #FFF8F1;
+      background-image:
+        radial-gradient(rgba(255, 122, 162, 0.14) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(244, 162, 97, 0.14) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #3D2314;
+    }
+
+    .awning-stripes {
+      background-image: repeating-linear-gradient(
+        90deg,
+        #FF9BB8 0px,
+        #FF9BB8 36px,
+        #FFF3E6 36px,
+        #FFF3E6 72px
+      );
+    }
+
+    .scallop-bottom {
+      position: relative;
+    }
+    .scallop-bottom::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -14px;
+      height: 15px;
+      background-image:
+        radial-gradient(circle at 18px 0px, #FF9BB8 18px, transparent 18.5px),
+        radial-gradient(circle at 54px 0px, #FFF3E6 18px, transparent 18.5px);
+      background-size: 72px 15px;
+      background-repeat: repeat-x;
+      filter: drop-shadow(0 3px 2px rgba(61, 35, 20, 0.08));
+      pointer-events: none;
+    }
+
+    .card-transition {
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-transition:hover {
+      transform: translateY(-4px);
+    }
+
+    .modal-backdrop {
+      background: rgba(61, 35, 20, 0.45);
+      backdrop-filter: blur(4px);
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.22s ease-out forwards;
+    }
+
+    .sprinkle {
+      position: absolute;
+      border-radius: 9999px;
+      opacity: 0.7;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-strawberry/30 selection:text-cocoa">
+
+  <!-- Bakery Awning Top Bar -->
+  <div class="awning-stripes scallop-bottom h-6 w-full sticky top-0 z-30"></div>
+
+  <!-- Main Wrapper -->
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-16">
+
+    <!-- Hero Overview Section -->
+    <header class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#FFFDFB] via-[#FFF3F7] to-[#EFFAF3] border-2 border-[#F4DFD0] shadow-pastry p-6 sm:p-8 lg:p-10 mb-8">
+      <!-- Decorative Dessert Sprinkles -->
+      <span class="sprinkle w-5 h-2 bg-strawberry rotate-12 top-6 right-16 hidden sm:block"></span>
+      <span class="sprinkle w-4 h-2 bg-matcha -rotate-45 top-14 right-32 hidden sm:block"></span>
+      <span class="sprinkle w-6 h-2 bg-caramel rotate-45 bottom-10 right-24 hidden sm:block"></span>
+      <span class="sprinkle w-4 h-2 bg-taro -rotate-12 bottom-16 right-44 hidden sm:block"></span>
+      <span class="sprinkle w-3 h-3 bg-blueberry/60 top-10 left-1/2 hidden md:block"></span>
+
+      <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative z-10">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-butter border border-caramel/40 text-cocoaSoft text-xs font-bold mb-3 shadow-sm">
+            <span>🧁</span>
+            <span>Roblox 塔防游戏 · Blushcrunch Studio</span>
+          </div>
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-cocoa leading-tight">
+            Flavor Frenzy <span class="text-berry">小熊防御塔</span>图鉴
+          </h1>
+          <p class="mt-3 text-sm sm:text-base text-cocoaSoft leading-relaxed">
+            由 Blushcrunch Studio 制作、2022 年 7 月 6 日正式上线的甜点主题塔防游戏。玩家通过放置与升级可爱的甜品小熊（<strong>Bears</strong>），使用局内软糖豆（<strong>Gumdrops</strong>）强化战力，抵御敌人与 Boss 的进攻；局外可使用方糖（<strong>Sugar Cubes</strong>）与蜂蜜（<strong>Honey</strong>）解锁更多小熊与皮肤。
+          </p>
+        </div>
+
+        <!-- KPI Summary Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 gap-3 shrink-0 lg:w-80">
+          <div class="bg-frosting/90 rounded-2xl p-3.5 border border-[#F0D9C8] shadow-sm text-center">
+            <div class="text-2xl sm:text-3xl font-black text-berry">22</div>
+            <div class="text-xs font-semibold text-cocoaSoft mt-0.5">全部小熊 Bears</div>
+          </div>
+          <div class="bg-frosting/90 rounded-2xl p-3.5 border border-[#F0D9C8] shadow-sm text-center">
+            <div class="text-2xl sm:text-3xl font-black text-matcha">7</div>
+            <div class="text-xs font-semibold text-cocoaSoft mt-0.5">职业分类 Classes</div>
+          </div>
+          <div class="bg-frosting/90 rounded-2xl p-3.5 border border-[#F0D9C8] shadow-sm text-center">
+            <div class="text-2xl sm:text-3xl font-black text-caramel">7</div>
+            <div class="text-xs font-semibold text-cocoaSoft mt-0.5">组组合技 Combos</div>
+          </div>
+          <div class="bg-frosting/90 rounded-2xl p-3.5 border border-[#F0D9C8] shadow-sm text-center">
+            <div class="text-2xl sm:text-3xl font-black text-taro">4</div>
+            <div class="text-xs font-semibold text-cocoaSoft mt-0.5">活动限定 Event</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <div class="mt-6 pt-5 border-t border-[#F0DFD3] flex flex-wrap items-center justify-between gap-3">
+        <nav class="flex flex-wrap gap-2" aria-label="页面导航">
+          <button type="button" data-tab="catalog" class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition shadow-pill bg-berry text-white">
+            🧸 小熊图鉴 (22)
+          </button>
+          <button type="button" data-tab="combos" class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition shadow-pill bg-frosting text-cocoaSoft border border-[#EAD4C3] hover:bg-butter">
+            ✨ 组合技图鉴 (7 对)
+          </button>
+          <button type="button" data-tab="guide" class="tab-btn px-4 py-2 rounded-full text-sm font-bold transition shadow-pill bg-frosting text-cocoaSoft border border-[#EAD4C3] hover:bg-butter">
+            📖 机制与统计总览
+          </button>
+        </nav>
+        <div class="text-xs text-cocoaSoft font-medium">
+          数据来源：Flavor Frenzy Fandom Wiki（点击任意小熊查看 Lv.1–5 完整数值）
+        </div>
+      </div>
+    </header>
+
+    <!-- VIEW 1: BEAR CATALOG -->
+    <section id="view-catalog">
+      <!-- Filter & Search Control Panel -->
+      <div class="bg-frosting rounded-3xl border-2 border-[#F0DFD3] shadow-pastry p-4 sm:p-5 mb-6 space-y-4">
+        <!-- Row 1: Search + Level Preview + Sort -->
+        <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-center">
+          <div class="relative flex-1">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 text-cocoaSoft/60 pointer-events-none">🔍</span>
+            <input
+              id="search-input"
+              type="text"
+              placeholder="搜索小熊中文名 / 英文名 / 技能 / 搭档 / 获取途径…"
+              class="w-full pl-10 pr-9 py-2.5 rounded-2xl bg-cream border border-[#E6CFC0] text-sm text-cocoa placeholder:text-cocoaSoft/50 focus:outline-none focus:ring-2 focus:ring-strawberry focus:border-strawberry transition"
+            >
+            <button id="clear-search" type="button" title="清除搜索" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-xs bg-[#EDD9CB] hover:bg-strawberry hover:text-white text-cocoaSoft rounded-full w-5 h-5 flex items-center justify-center transition">✕</button>
+          </div>
+
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
+            <!-- Global Level Preview Selector -->
+            <div class="flex items-center gap-1 bg-cream border border-[#E6CFC0] rounded-2xl p-1 shrink-0" title="切换卡片上预览的等级数值">
+              <span class="text-[11px] font-bold text-cocoaSoft px-1.5">预览:</span>
+              <button type="button" data-level="1" class="lvl-btn px-2 py-1 rounded-xl text-xs font-bold transition text-cocoaSoft hover:bg-butter">Lv.1</button>
+              <button type="button" data-level="2" class="lvl-btn px-2 py-1 rounded-xl text-xs font-bold transition text-cocoaSoft hover:bg-butter">Lv.2</button>
+              <button type="button" data-level="3" class="lvl-btn px-2 py-1 rounded-xl text-xs font-bold transition text-cocoaSoft hover:bg-butter">Lv.3</button>
+              <button type="button" data-level="4" class="lvl-btn px-2 py-1 rounded-xl text-xs font-bold transition text-cocoaSoft hover:bg-butter">Lv.4</button>
+              <button type="button" data-level="5" class="lvl-btn px-2 py-1 rounded-xl text-xs font-bold transition bg-berry text-white shadow-sm">Lv.5</button>
+            </div>
+
+            <!-- Sort Select -->
+            <select id="sort-select" class="px-3 py-2.5 rounded-2xl bg-cream border border-[#E6CFC0] text-xs sm:text-sm font-semibold text-cocoa focus:outline-none focus:ring-2 focus:ring-strawberry shrink-0">
+              <option value="default">排序：获取分类</option>
+              <option value="place_asc">放置费用 ↑ 从低到高</option>
+              <option value="total_asc">满级总费用 ↑ 从低到高</option>
+              <option value="total_desc">满级总费用 ↓ 从高到低</option>
+              <option value="range_desc">满级射程 ↓ 从远到近</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Row 2: Class Filter Chips -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs font-bold text-cocoaSoft mr-1">职业筛选：</span>
+          <div id="class-filters" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <!-- Row 3: Acquisition Filters + Combo Toggle + Reset -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#F4E6DC]">
+          <div class="flex flex-wrap items-center gap-1.5">
+            <span class="text-xs font-bold text-cocoaSoft mr-1">获取途径：</span>
+            <div id="shop-filters" class="flex flex-wrap gap-1.5"></div>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="inline-flex items-center gap-2 cursor-pointer text-xs font-bold text-cocoa select-none">
+              <input id="combo-only-toggle" type="checkbox" class="rounded border-[#DFC6B5] text-berry focus:ring-strawberry w-4 h-4">
+              <span>✨ 仅看有组合技</span>
+            </label>
+            <button id="reset-filters-btn" type="button" class="px-3 py-1.5 rounded-full text-xs font-bold bg-butter hover:bg-caramel/30 text-cocoa border border-[#E6CFC0] transition">
+              重置筛选
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Result Status Line -->
+      <div class="flex items-center justify-between mb-4 px-1">
+        <p id="result-count" class="text-sm font-bold text-cocoaSoft"></p>
+        <p class="text-xs text-cocoaSoft/80 hidden sm:block">提示：点击任意卡片展开 Lv.1–Lv.5 完整表格与搭配技巧</p>
+      </div>
+
+      <!-- Bear Cards Grid -->
+      <div id="bears-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden bg-frosting rounded-3xl border-2 border-dashed border-[#E6CFC0] p-12 text-center">
+        <div class="text-5xl mb-3">🍪</div>
+        <h3 class="text-lg font-extrabold text-cocoa">哎呀，没有找到符合条件的小熊</h3>
+        <p class="text-sm text-cocoaSoft mt-1">试试换个关键词，或者点击下方按钮重置筛选条件。</p>
+        <button id="empty-reset-btn" type="button" class="mt-4 px-5 py-2 rounded-full bg-berry hover:bg-[#cc456d] text-white text-sm font-bold shadow-pill transition">
+          显示全部 22 只小熊
+        </button>
+      </div>
+    </section>
+
+    <!-- VIEW 2: COMBOS -->
+    <section id="view-combos" class="hidden space-y-6">
+      <div class="bg-frosting rounded-3xl border-2 border-[#F0DFD3] shadow-pastry p-6">
+        <h2 class="text-xl font-black text-cocoa">✨ 官方组合技搭档（Combos）一览</h2>
+        <p class="text-sm text-cocoaSoft mt-1">
+          在《Flavor Frenzy》中，将特定两只小熊放置在彼此射程内（或对同一敌人施加效果），即可激活强力的组合技（Combo）。目前 22 只小熊中共有 <strong>7 对（14 只）</strong> 拥有专属组合技。
+        </p>
+      </div>
+      <div id="combos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+    <!-- VIEW 3: GUIDE & STATS -->
+    <section id="view-guide" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Currencies & Core Mechanics -->
+        <div class="bg-frosting rounded-3xl border-2 border-[#F0DFD3] shadow-pastry p-6 space-y-4">
+          <h2 class="text-xl font-black text-cocoa">🍬 核心货币与游戏机制</h2>
+          <div class="space-y-3 text-sm text-cocoaSoft leading-relaxed">
+            <div class="p-3.5 rounded-2xl bg-cream border border-[#F0DFD3]">
+              <div class="font-extrabold text-cocoa mb-1">Gumdrops（软糖豆 · 局内货币）</div>
+              用于对局中放置和升级小熊，每局结束重置。通过攻击敌人、完成波次、Mocha（摩卡）开波产出及 Starfruit（杨桃）标记掉落获取。
+            </div>
+            <div class="p-3.5 rounded-2xl bg-cream border border-[#F0DFD3]">
+              <div class="font-extrabold text-cocoa mb-1">Sugar Cubes（方糖 · 局外常规货币）</div>
+              用于在 Cubert's Shop（库伯特商店）解锁常规小熊（150–450 方糖）及抽取皮肤盘（Platters）。
+            </div>
+            <div class="p-3.5 rounded-2xl bg-cream border border-[#F0DFD3]">
+              <div class="font-extrabold text-cocoa mb-1">Honey（蜂蜜 · 局外高级货币）</div>
+              用于在 Honalee's Shop（霍纳利商店）购买高阶小熊（Okra 500 / Gumball 750 / Pomegranate 800 蜂蜜）与限定皮肤。
+            </div>
+            <div class="p-3.5 rounded-2xl bg-cream border border-[#F0DFD3]">
+              <div class="font-extrabold text-cocoa mb-1">等级与升级规则（Lv.1–Lv.5）</div>
+              每只小熊最多可升级到 5 级，每次升级不仅提升属性，还会改变外观造型。小熊只能放置在陆地上（不可放在水中或赛道上）。
+            </div>
+          </div>
+        </div>
+
+        <!-- Class Distribution Chart (CSS Bars) -->
+        <div class="bg-frosting rounded-3xl border-2 border-[#F0DFD3] shadow-pastry p-6 space-y-4">
+          <h2 class="text-xl font-black text-cocoa">📊 职业分布（Classes）</h2>
+          <p class="text-xs text-cocoaSoft">Ranged（远程）是小熊数量最多的职业（6 只）；Pierce（穿透）目前最少，仅有 Popsicle（冰棍）1 只。</p>
+          <div id="class-chart" class="space-y-3 pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Cost Ranking Visual -->
+      <div class="bg-frosting rounded-3xl border-2 border-[#F0DFD3] shadow-pastry p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-xl font-black text-cocoa">💰 满级总花费排行（Total Gumdrops）</h2>
+            <p class="text-xs text-cocoaSoft mt-0.5">含 Lv.1 放置费 + Lv.2 至 Lv.5 全部升级费用。最贵为 Pineberry（35,100 软糖豆），最便宜为 Sushi（9,315 软糖豆）。</p>
+          </div>
+        </div>
+        <div id="cost-chart" class="space-y-2.5"></div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-12 text-center text-xs text-cocoaSoft/80 space-y-1">
+      <p>Flavor Frenzy 小熊防御塔图鉴 · 甜点烘焙主题网页</p>
+      <p>数据整理自 <span class="font-semibold">Flavor Frenzy Fandom Wiki</span>，非官方粉丝资料页。Sushi 伤害/射程/冷却数值标注基于 Wiki 更新日志 v0.1 / v0.2。</p>
+    </footer>
+  </div>
+
+  <!-- Detail Modal -->
+  <div id="bear-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-frosting rounded-3xl border-2 border-[#F0D9C8] shadow-2xl w-full max-w-3xl max-h-[90vh] overflow-y-auto animate-pop-in">
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <script>
+    // Class Metadata & Pastel Dessert Color Tokens
+    const CLASS_META = {
+      Ranged:   { zh: '远程', icon: '🎯', badge: 'bg-[#E3F2FD] text-[#1D5E96] border-[#B6DCFC]', bar: '#5B9BD5', accent: '#EBF5FF' },
+      Effect:   { zh: '效果', icon: '✨', badge: 'bg-[#F0E8FF] text-[#5B3CA6] border-[#D8C5FA]', bar: '#9B7EDE', accent: '#F6F1FF' },
+      Support:  { zh: '辅助', icon: '💚', badge: 'bg-[#E3F7EC] text-[#267347] border-[#B4E8CB]', bar: '#5BB07A', accent: '#EEFBF3' },
+      Summoner: { zh: '召唤', icon: '🤖', badge: 'bg-[#FFE7F0] text-[#B02A5B] border-[#FFC2D9]', bar: '#FF7AA2', accent: '#FFF1F6' },
+      Area:     { zh: '范围', icon: '🌀', badge: 'bg-[#FFF0DF] text-[#9E5210] border-[#FAD4AD]', bar: '#F4A261', accent: '#FFF7ED' },
+      Melee:    { zh: '近战', icon: '⚔️', badge: 'bg-[#FFE5E5] text-[#A62B2B] border-[#FFC2C2]', bar: '#E05768', accent: '#FFF0F0' },
+      Pierce:   { zh: '穿透', icon: '🧊', badge: 'bg-[#E0F7F6] text-[#146E6A] border-[#B2E8E5]', bar: '#38B2AC', accent: '#EDFAFA' },
+    };
+
+    const SHOP_META = {
+      Starter:   { zh: '初始赠送', short: '初始', badge: 'bg-[#FFF3E0] text-[#8C5214] border-[#F6D5A8]' },
+      Cubert:    { zh: "库伯特商店 (Cubert's Shop)", short: '方糖商店', badge: 'bg-[#E8F4FD] text-[#1E5C8A] border-[#C0E0F7]' },
+      Honalee:   { zh: "霍纳利商店 (Honalee's Shop)", short: '蜂蜜商店', badge: 'bg-[#FFF8DB] text-[#8C6600] border-[#F2E094]' },
+      Milestone: { zh: '等级里程碑 (Milestones)', short: '等级里程碑', badge: 'bg-[#F3E8FF] text-[#602F96] border-[#DEC2FF]' },
+      Event:     { zh: '活动限定 (Event)', short: '活动限定', badge: 'bg-[#FFE6EE] text-[#A82752] border-[#FFC2D6]' },
+    };
+
+    // Complete Verified 22 Bears Dataset (Source: flavorfrenzy.fandom.com)
+    const BEARS = [
+      // Starters (3)
+      {
+        id: 'cupcake', en: 'Cupcake', zh: '纸杯蛋糕', emoji: '🧁',
+        cls: 'Area', shop: 'Starter', req: '初始自带（免费）',
+        combo: null,
+        desc: '对射程内的所有敌人同时造成范围伤害！',
+        totalCost: 11550,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '范围伤害' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 250, dmg: 4, range: 4, cd: 2 },
+          { lv: 2, cost: 1000, dmg: 12, range: 4.5, cd: 1.9 },
+          { lv: 3, cost: 2000, dmg: 22, range: 5.5, cd: 1.7 },
+          { lv: 4, cost: 3300, dmg: 35, range: 6, cd: 1.6 },
+          { lv: 5, cost: 5000, dmg: 48, range: 7, cd: 1.5 },
+        ],
+        primaryLabel: '伤害', primaryKey: 'dmg',
+        strategy: '非常适合清理成群的小怪。建议放在赛道入口或弯道内侧（敌人聚集处），让高伤单体小熊专心输出高血量目标。',
+        trivia: '游戏首批 3 只初始小熊之一，与 Pepper 和 Sushi 同住在一个洞穴中，官方确认初始三人组不会有 Combo 搭档。'
+      },
+      {
+        id: 'pepper', en: 'Pepper', zh: '胡椒', emoji: '🌶️',
+        cls: 'Melee', shop: 'Starter', req: '初始自带（免费）',
+        combo: null,
+        desc: '近战高爆发输出，每次升级伤害大幅翻倍但冷却变长。',
+        totalCost: 11350,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '伤害' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 150, dmg: 5, range: 3, cd: 1.2 },
+          { lv: 2, cost: 950, dmg: 18, range: 3.3, cd: 1.35 },
+          { lv: 3, cost: 1750, dmg: 40, range: 3.5, cd: 1.6 },
+          { lv: 4, cost: 3000, dmg: 80, range: 3.8, cd: 1.8 },
+          { lv: 5, cost: 5500, dmg: 160, range: 4, cd: 2 },
+        ],
+        primaryLabel: '伤害', primaryKey: 'dmg',
+        strategy: '前期性价比极高的守线战神！高等级建议设为 Strong（强敌）优先。配合 Matcha+Bacon 缩减冷却、配合 Jam 击晕留人效果极佳。',
+        trivia: '全游射程最短的小熊（3–4），也是仅有的两只升级后冷却反而变长的小熊之一（另一只是 Caviar）。也是全游第一只建模编码完成的小熊。'
+      },
+      {
+        id: 'sushi', en: 'Sushi', zh: '寿司', emoji: '🍣',
+        cls: 'Ranged', shop: 'Starter', req: '初始自带（免费）',
+        combo: null,
+        desc: '全游总造价最低的初始远程射手，前期稳定开荒主力。',
+        totalCost: 9315,
+        dataNote: '注：Lv.1–5 费用来自 Wiki Gumdrops 总表；部分伤害/射程/冷却源自 Wiki 更新日志 v0.1 / v0.2。',
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '伤害' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 125, dmg: '—', range: 4, cd: 2.3 },
+          { lv: 2, cost: 890, dmg: '—', range: 4.5, cd: 2.1 },
+          { lv: 3, cost: 1600, dmg: '—', range: 5.5, cd: 2.0 },
+          { lv: 4, cost: 2450, dmg: 28, range: 6.5, cd: 1.7 },
+          { lv: 5, cost: 4250, dmg: 40, range: 7.5, cd: 1.6 },
+        ],
+        primaryLabel: '伤害', primaryKey: 'dmg',
+        strategy: '放置费仅 125、满级总价 9,315 软糖豆，全游最便宜！非常适合在 Picnic Falls 等低难度地图中快速铺开，为攒软糖豆打下基础。',
+        trivia: '在 v0.1 早期测试时因射程远、冷却短且便宜过于强势而经历过平衡性削弱；v0.2 中与 Pepper 互换了放置价格。'
+      },
+
+      // Cubert's Shop (10)
+      {
+        id: 'bacon', en: 'Bacon', zh: '培根', emoji: '🥓',
+        cls: 'Support', shop: 'Cubert', req: '225 方糖 (Sugar Cubes)',
+        combo: 'Matcha',
+        comboSummary: '与 Matcha（抹茶）组合：降低范围内所有小熊冷却（5%–15%）。',
+        desc: '为射程内其他非辅助小熊提供百分比射程加成（+Range）。',
+        totalCost: 13675,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'buff', label: '+射程' },
+          { key: 'range', label: '覆盖范围' },
+        ],
+        levels: [
+          { lv: 1, cost: 375, buff: '+5%', range: 6 },
+          { lv: 2, cost: 1200, buff: '+10%', range: 6.5 },
+          { lv: 3, cost: 2100, buff: '+18%', range: 7 },
+          { lv: 4, cost: 4200, buff: '+24%', range: 8 },
+          { lv: 5, cost: 5800, buff: '+30%', range: 9 },
+        ],
+        primaryLabel: '射程加成', primaryKey: 'buff',
+        strategy: '必须与 Matcha 并排摆放以触发减冷却（+Cooldown）Combo！注意她的加成不会对其他 Support 辅助小熊（包括另一只 Bacon）生效。',
+        trivia: 'Bacon 是 Matcha 的摄影师，在游戏与所有官方美术中从未睁开过眼睛。也是第一只采用圆润体型的熊。'
+      },
+      {
+        id: 'caviar', en: 'Caviar', zh: '鱼子酱', emoji: '🫧',
+        cls: 'Ranged', shop: 'Cubert', req: '325 方糖 (Sugar Cubes)',
+        combo: 'Roquefort',
+        comboSummary: '将 Roquefort 放在射程内，赋予其周期性双倍无视防御暴击！',
+        desc: '连发射击型远程输出，每轮快速射出多发子弹后进入装填冷却。',
+        totalCost: 19000,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '单发伤害' },
+          { key: 'burst', label: '连发数' },
+          { key: 'fr', label: '连发间隔' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '装填(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 500, dmg: 5, burst: 3, fr: 0.25, range: 5.5, cd: 2 },
+          { lv: 2, cost: 1800, dmg: 10, burst: 3, fr: 0.22, range: 6.5, cd: 2.15 },
+          { lv: 3, cost: 3200, dmg: 16, burst: 4, fr: '—', range: 8, cd: 2.3 },
+          { lv: 4, cost: 5300, dmg: 22, burst: 6, fr: 0.18, range: 9, cd: 2.6 },
+          { lv: 5, cost: 8200, dmg: 30, burst: 8, fr: 0.18, range: 10, cd: 3 },
+        ],
+        primaryLabel: '单发×连发', primaryKey: 'burst', formatPrimary: l => `${l.dmg}×${l.burst}`,
+        strategy: '满级一轮可连射 8 发（240 基础伤害），对慢速敌人与 Boss 非常强力。与 Roquefort 搭档时，升级 Caviar 会缩短 Roquefort 触发暴击所需的攻击次数（12→8 次）。',
+        trivia: '官方确认 Caviar 与 Roquefort 是夫妻关系。她也是另一只升级后装填冷却变长的小熊。'
+      },
+      {
+        id: 'flan', en: 'Flan', zh: '焦糖布丁', emoji: '🍮',
+        cls: 'Effect', shop: 'Cubert', req: '150 方糖 (Sugar Cubes)',
+        combo: 'Ube',
+        comboSummary: '与 Ube（紫薯香芋）叠加施加 Eclipse（日食）效果及范围脉冲！',
+        desc: '施加 Light（光）持续伤害效果，伤害随时间逐步递增。',
+        totalCost: 16700,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'light', label: 'Light 伤害' },
+          { key: 'dur', label: '持续(s)' },
+          { key: 'rate', label: '频率/秒' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 425, light: 1, dur: 5, rate: 1, range: 6, cd: 2 },
+          { lv: 2, cost: 1400, light: 3, dur: 10, rate: 1, range: 7.5, cd: 1.8 },
+          { lv: 3, cost: 3000, light: 5, dur: 20, rate: 1, range: 9, cd: 1.65 },
+          { lv: 4, cost: 5125, light: 9, dur: 25, rate: 1, range: 10, cd: 1.4 },
+          { lv: 5, cost: 6750, light: 16, dur: 30, rate: 1, range: 11, cd: 1.25 },
+        ],
+        primaryLabel: 'Light', primaryKey: 'light',
+        strategy: '将 Flan 与 Ube 一起放在赛道入口处，更容易触发 Eclipse（日食）：融合 Light 与 Darkness，取较高持续时间与频率并每秒发出范围脉冲！',
+        trivia: 'Beta 阶段最早加入的 6 只小熊之一，与 Ube 是双胞胎兄弟。'
+      },
+      {
+        id: 'matcha', en: 'Matcha', zh: '抹茶', emoji: '🍵',
+        cls: 'Support', shop: 'Cubert', req: '250 方糖 (Sugar Cubes)',
+        combo: 'Bacon',
+        comboSummary: '将 Bacon 放在射程内，额外获得冷却缩减光环（5%–15%）。',
+        desc: '为射程内的小熊提供百分比攻击力加成（+Damage）。',
+        totalCost: 15400,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmgBuff', label: '+伤害' },
+          { key: 'cdBuff', label: 'Combo 减冷却' },
+          { key: 'range', label: '覆盖范围' },
+        ],
+        levels: [
+          { lv: 1, cost: 400, dmgBuff: '+5%', cdBuff: '5%–10%', range: 5 },
+          { lv: 2, cost: 1500, dmgBuff: '+10%', cdBuff: '6%–12%', range: 6 },
+          { lv: 3, cost: 2700, dmgBuff: '+20%', cdBuff: '7%–13%', range: 6.8 },
+          { lv: 4, cost: 4600, dmgBuff: '+28%', cdBuff: '8%–14%', range: 7.5 },
+          { lv: 5, cost: 6200, dmgBuff: '+35%', cdBuff: '10%–15%', range: 8 },
+        ],
+        primaryLabel: '伤害加成', primaryKey: 'dmgBuff',
+        strategy: '后期核心辅助！建议摆在主力输出堆中间并留出位置给 Bacon。注意 Matcha 无法增幅 Flan、Ube、Gumball 等效果类持续伤害。',
+        trivia: 'Beta 结束后第一个新增的小熊。她的原始概念设计叫 Alfredo（意面）。'
+      },
+      {
+        id: 'mocha', en: 'Mocha', zh: '摩卡', emoji: '☕',
+        cls: 'Support', shop: 'Cubert', req: '250 方糖 (Sugar Cubes)',
+        combo: 'Starfruit',
+        comboSummary: '将 Starfruit 放在射程内，给予周围小熊 5%–15% 升级折扣！',
+        desc: '每波开始时为你产出额外的 Gumdrops 软糖豆！',
+        totalCost: 11150,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'gd', label: '每波软糖豆' },
+          { key: 'disc', label: 'Combo 折扣' },
+          { key: 'range', label: '覆盖范围' },
+        ],
+        levels: [
+          { lv: 1, cost: 300, gd: 50, disc: '5%–10%', range: 6 },
+          { lv: 2, cost: 750, gd: 175, disc: '6%–12%', range: 6.5 },
+          { lv: 3, cost: 1850, gd: 500, disc: '7%–13%', range: 6.8 },
+          { lv: 4, cost: 3250, gd: 1000, disc: '8%–14%', range: 7.3 },
+          { lv: 5, cost: 5000, gd: 2000, disc: '10%–15%', range: 8 },
+        ],
+        primaryLabel: '产软糖', primaryKey: 'gd', formatPrimary: l => `+${l.gd}`,
+        strategy: '经济体系灵魂！开局第一时间放下 Mocha 可在第一波获得额外 50 软糖豆。配合 Pineberry、Jam、Gumball 等高价塔效果拔群。',
+        trivia: '拥有全游单皮肤最多贴图数量（每个皮肤 10 张：5 张常规等级 + 5 张触发技能状态）。'
+      },
+      {
+        id: 'pineberry', en: 'Pineberry', zh: '白草莓', emoji: '🍓',
+        cls: 'Summoner', shop: 'Cubert', req: '450 方糖 (Sugar Cubes)',
+        combo: 'Waffle',
+        comboSummary: '将 Waffle 放在射程内，赋予其机器人激光攻击能力！',
+        desc: '召唤强力灵体（Spirit）沿赛道行走并向敌人射击。',
+        totalCost: 35100,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'hp', label: '灵体 HP' },
+          { key: 'dmg', label: '灵体伤害' },
+          { key: 'fr', label: '攻速(s)' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '召唤冷却' },
+        ],
+        levels: [
+          { lv: 1, cost: 1500, hp: 100, dmg: 8, fr: 2, range: 6, cd: 30 },
+          { lv: 2, cost: 3000, hp: 250, dmg: 20, fr: 1.8, range: 7, cd: 30 },
+          { lv: 3, cost: 5600, hp: 600, dmg: 42, fr: 1.7, range: 8.5, cd: 30 },
+          { lv: 4, cost: 10000, hp: 1000, dmg: 75, fr: 1.6, range: 9, cd: 30 },
+          { lv: 5, cost: 15000, hp: 1800, dmg: 100, fr: 1.5, range: 10, cd: 30 },
+        ],
+        primaryLabel: '灵体 HP', primaryKey: 'hp',
+        strategy: '高难度地图大杀器，但造价全游第一！建议放在远离赛道核心输出位的角落（不占好位置），并利用 Mocha+Starfruit 折扣快速升满。',
+        trivia: '无论按方糖（450）还是局内软糖豆（总计 35,100）计算，都是全游最昂贵的小熊。原定名为 Strawberry。'
+      },
+      {
+        id: 'roquefort', en: 'Roquefort', zh: '洛克福奶酪', emoji: '🧀',
+        cls: 'Melee', shop: 'Cubert', req: '350 方糖 (Sugar Cubes)',
+        combo: 'Caviar',
+        comboSummary: '放在 Caviar 射程内，每 8–12 次攻击触发双倍无视防御暴击！',
+        desc: '攻速极快的近战画师小熊，满级拥有全游最短冷却（0.3 秒）。',
+        totalCost: 17950,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '伤害' },
+          { key: 'crit', label: '暴击(Combo)' },
+          { key: 'hits', label: '触发次数' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 450, dmg: 3, crit: 6, hits: '8–12', range: 3.5, cd: 0.55 },
+          { lv: 2, cost: 1700, dmg: 9, crit: 18, hits: '8–12', range: 4, cd: 0.48 },
+          { lv: 3, cost: 3000, dmg: 15, crit: 30, hits: '8–12', range: 4.3, cd: 0.42 },
+          { lv: 4, cost: 5000, dmg: 23, crit: 46, hits: '8–12', range: 4.5, cd: 0.35 },
+          { lv: 5, cost: 7800, dmg: 35, crit: 70, hits: '8–12', range: 5, cd: 0.3 },
+        ],
+        primaryLabel: '伤害', primaryKey: 'dmg',
+        strategy: '持续 DPS 非常稳定。配合 Bacon 拉长射程、Matcha+Bacon 进一步压低冷却，再激活 Caviar 暴击 Combo，输出会呈指数级飙升。',
+        trivia: '全游唯一长有鬃毛的小熊，满级 0.3s 冷却为全游戏最低。'
+      },
+      {
+        id: 'starfruit', en: 'Starfruit', zh: '杨桃', emoji: '⭐',
+        cls: 'Effect', shop: 'Cubert', req: '225 方糖 (Sugar Cubes)',
+        combo: 'Mocha',
+        comboSummary: '放在 Mocha 射程内，为 Mocha 范围的小熊提供 5%–15% 升级折扣！',
+        desc: '攻击会标记敌人（Marked），使其每秒及阵亡时掉落额外软糖豆。',
+        totalCost: 13975,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '伤害' },
+          { key: 'mark', label: '标记掉落' },
+          { key: 'dur', label: '持续(s)' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 225, dmg: 3, mark: '+1', dur: 4, range: 4, cd: 1 },
+          { lv: 2, cost: 1100, dmg: 6, mark: '+3', dur: 6, range: 6, cd: 0.78 },
+          { lv: 3, cost: 2500, dmg: 10, mark: '+5', dur: 8, range: 6.8, cd: 0.62 },
+          { lv: 4, cost: 3900, dmg: 15, mark: '+8', dur: 10, range: 8, cd: 0.56 },
+          { lv: 5, cost: 6250, dmg: 20, mark: '+12', dur: 15, range: 9, cd: 0.43 },
+        ],
+        primaryLabel: '标记产糖', primaryKey: 'mark',
+        strategy: '不要把她当成输出！建议放在入口处，让更多满血敌人被挂上标记。在怪物数量多的难度 4–5 地图，每波可带来上万软糖豆收益。',
+        trivia: '全游拥有最多皮肤的角色（共 13 款），也是第一只拥有直接攻击伤害的 Effect 职业小熊。'
+      },
+      {
+        id: 'ube', en: 'Ube', zh: '紫薯香芋', emoji: '🍠',
+        cls: 'Effect', shop: 'Cubert', req: '150 方糖 (Sugar Cubes)',
+        combo: 'Flan',
+        comboSummary: '与 Flan（焦糖布丁）叠加施加 Eclipse（日食）效果及范围脉冲！',
+        desc: '对敌人施加 Darkness（暗）效果，造成高频持续伤害，克制快速敌人。',
+        totalCost: 13450,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dark', label: 'Dark 伤害' },
+          { key: 'dur', label: '持续(s)' },
+          { key: 'rate', label: '频率/秒' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 350, dark: 1, dur: 4, rate: 2, range: 3.5, cd: 1.5 },
+          { lv: 2, cost: 1150, dark: 3, dur: 8, rate: 2, range: 3.9, cd: 1.3 },
+          { lv: 3, cost: 2450, dark: 5, dur: 16, rate: 3, range: 4.3, cd: 1.1 },
+          { lv: 4, cost: 4100, dark: 6, dur: 20, rate: 4, range: 4.7, cd: 1 },
+          { lv: 5, cost: 5400, dark: 7, dur: 26, rate: 5, range: 5, cd: 0.85 },
+        ],
+        primaryLabel: 'Darkness', primaryKey: 'dark',
+        strategy: '前中期防守极强，尤其克制高速怪。与 Flan 一起放在赛道入口处即可轻松触发高额 Eclipse（日食）范围脉冲伤害。',
+        trivia: '原概念设计曾计划做成近战熊（Melee），改为效果熊后依然保留了偏短的射程。'
+      },
+      {
+        id: 'waffle', en: 'Waffle', zh: '华夫饼', emoji: '🧇',
+        cls: 'Summoner', shop: 'Cubert', req: '325 方糖 (Sugar Cubes)',
+        combo: 'Pineberry',
+        comboSummary: '放在 Pineberry 射程内，机器人可发射激光远程攻击敌人！',
+        desc: '不断制造机器人大军沿赛道推进，碰撞敌人造成伤害。',
+        totalCost: 17575,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'hp', label: '机器人 HP' },
+          { key: 'dmg', label: '激光(Combo)' },
+          { key: 'fr', label: '激光间隔' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '召唤冷却' },
+        ],
+        levels: [
+          { lv: 1, cost: 625, hp: 25, dmg: '1–2', fr: 1.25, range: 6, cd: 16 },
+          { lv: 2, cost: 1500, hp: 60, dmg: '2–8', fr: 1.1, range: 7, cd: 15 },
+          { lv: 3, cost: 2850, hp: 120, dmg: '3–14', fr: 0.9, range: 9, cd: 14 },
+          { lv: 4, cost: 4600, hp: 220, dmg: '4–18', fr: 0.75, range: 10, cd: 13 },
+          { lv: 5, cost: 8000, hp: 350, dmg: '5–23', fr: 0.62, range: 11, cd: 12 },
+        ],
+        primaryLabel: '召唤 HP', primaryKey: 'hp',
+        strategy: '放在远离赛道的位置即可，但务必放在 Pineberry 的射程内以解锁机器人激光攻击（满级双方互配激光伤害高达 28）！',
+        trivia: '设定上是热爱机械发明的技术宅，与 Pineberry 是竞争对手。'
+      },
+
+      // Honalee's Shop (3)
+      {
+        id: 'gumball', en: 'Gumball', zh: '泡泡糖', emoji: '🍬',
+        cls: 'Effect', shop: 'Honalee', req: '750 蜂蜜 (Honey)',
+        combo: 'Pomegranate',
+        comboSummary: '放在 Pomegranate 射程内，泡泡炸裂时附加 Afterburn 余烬灼烧！',
+        desc: '将敌人包裹在泡泡中，持续结束或被击败时炸裂造成大范围伤害！',
+        totalCost: 24500,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'bub', label: '泡泡伤害' },
+          { key: 'dur', label: '持续(s)' },
+          { key: 'ab', label: '余烬(Combo)' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 750, bub: 15, dur: 5, ab: '16–150', range: 5, cd: 2.5 },
+          { lv: 2, cost: 2000, bub: 30, dur: 4.5, ab: '16–150', range: 6, cd: 2.2 },
+          { lv: 3, cost: 5000, bub: 60, dur: 4, ab: '16–150', range: 7.5, cd: 2 },
+          { lv: 4, cost: 7250, bub: 95, dur: 3.5, ab: '16–150', range: 8.5, cd: 1.75 },
+          { lv: 5, cost: 9500, bub: 150, dur: 3, ab: '16–150', range: 10, cd: 1.5 },
+        ],
+        primaryLabel: '泡泡伤害', primaryKey: 'bub',
+        strategy: '升级费用较高，推荐搭配 Mocha+Starfruit 减费。对慢速敌人效率极高，搭配 Jam 击晕能多次叠加泡泡爆炸。注意 Matcha 无法增幅泡泡与余烬伤害。',
+        trivia: '2024 年 7 月 6 日上线，是目前最新推出的小熊，也是唯一暂时没有皮肤的小熊。她的商店价格与局内放置价相同（750）。'
+      },
+      {
+        id: 'okra', en: 'Okra', zh: '秋葵', emoji: '🤠',
+        cls: 'Ranged', shop: 'Honalee', req: '500 蜂蜜 (Honey)',
+        combo: null,
+        desc: '双持左轮牛仔：连射两发后第 3 发触发双倍无视防御暴击！',
+        totalCost: 11650,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '普通伤害' },
+          { key: 'crit', label: '暴击伤害' },
+          { key: 'fr', label: '连发间隔' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '装填(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 300, dmg: 3, crit: 6, fr: 0.25, range: 6, cd: 3 },
+          { lv: 2, cost: 900, dmg: 5, crit: 10, fr: 0.25, range: 6.85, cd: 2.8 },
+          { lv: 3, cost: 1950, dmg: 11, crit: 22, fr: 0.25, range: 7.5, cd: 2.6 },
+          { lv: 4, cost: 3250, dmg: 20, crit: 40, fr: 0.25, range: 8, cd: 2.4 },
+          { lv: 5, cost: 5250, dmg: 30, crit: 60, fr: 0.25, range: 9.25, cd: 2.25 },
+        ],
+        primaryLabel: '普通/暴击', primaryKey: 'crit', formatPrimary: l => `${l.dmg}/${l.crit}`,
+        strategy: '单体爆发极强，第 3 枪暴击无视敌人防御，是打高防精英怪和 Boss 的利器，满级总花费仅 11,650 性价比非常高！',
+        trivia: '全游第一只长有胡须的小熊。原定计划拥有 Combo 搭档，但因游戏进入无限期停更尚未实装。'
+      },
+      {
+        id: 'pomegranate', en: 'Pomegranate', zh: '石榴', emoji: '🎵',
+        cls: 'Ranged', shop: 'Honalee', req: '800 蜂蜜 (Honey)',
+        combo: 'Gumball',
+        comboSummary: '将 Gumball 放在射程内，赋予其泡泡爆炸后的余烬（Afterburn）效果！',
+        desc: '低音炮造成巨额爆发与地面溅射伤害（Splash）。',
+        totalCost: 20425,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '伤害' },
+          { key: 'splash', label: '溅射' },
+          { key: 'size', label: '溅射半径' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 525, dmg: 2, splash: 1, size: 2.5, range: 6, cd: 3.35 },
+          { lv: 2, cost: 2350, dmg: 6, splash: 3, size: 3, range: 6.5, cd: 3.2 },
+          { lv: 3, cost: 3500, dmg: 10, splash: 5, size: 3.75, range: 7.85, cd: 2.9 },
+          { lv: 4, cost: 5800, dmg: 18, splash: 9, size: 4.5, range: 9.5, cd: 2.75 },
+          { lv: 5, cost: 8250, dmg: 24, splash: 12, size: 5, range: 11, cd: 2.5 },
+        ],
+        primaryLabel: '伤害+溅射', primaryKey: 'dmg', formatPrimary: l => `${l.dmg}+${l.splash}`,
+        strategy: '搭配 Bacon+Matcha 强化效果明显，将瞄准改为 Strong 可以稳定压制 Boss。注意 Pomegranate 等级决定 Gumball 的余烬总伤害（16→150）。',
+        trivia: '以蜂蜜计算是全游最贵的小熊（800 蜂蜜）。也是游戏中第一位非二元性别（They/Them）的小熊。'
+      },
+
+      // Milestones (2)
+      {
+        id: 'jam', en: 'Jam', zh: '果酱', emoji: '🫐',
+        cls: 'Effect', shop: 'Milestone', req: '等级 80 解锁（或购买通行证）',
+        combo: 'Meringue',
+        comboSummary: '将 Meringue 放在射程内，赋予其攻击减速效果（5%–20%）。',
+        desc: '投掷雨伞高伤击晕敌人（Stun），全场限放 1 只。',
+        totalCost: 23600,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '伤害' },
+          { key: 'stun', label: '击晕' },
+          { key: 'imm', label: '免疫(s)' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 1000, dmg: 20, stun: '0.5s', imm: 8, range: 6.5, cd: 3 },
+          { lv: 2, cost: 2000, dmg: 35, stun: '0.8s', imm: 8, range: 7.25, cd: 3 },
+          { lv: 3, cost: 4350, dmg: 80, stun: '1.2s', imm: 8, range: 8, cd: 3 },
+          { lv: 4, cost: 6500, dmg: 135, stun: '1.5s', imm: 8, range: 9, cd: 3 },
+          { lv: 5, cost: 9750, dmg: 200, stun: '2s', imm: 8, range: 10, cd: 3 },
+        ],
+        primaryLabel: '伤害/晕眩', primaryKey: 'dmg', formatPrimary: l => `${l.dmg} (${l.stun})`,
+        strategy: '全场限放 1 只，务必放在覆盖时间最长的关键交叉路口！满级 200 单发伤害极高且受 Matcha 增幅，设为 Strong 专攻 Boss 与精英怪。',
+        trivia: '职业设定是服装设计师。她与 Starfruit 是唯二能吃到 Matcha 攻击力加成的 Effect 小熊。'
+      },
+      {
+        id: 'meringue', en: 'Meringue', zh: '蛋白霜', emoji: '🧁',
+        cls: 'Area', shop: 'Milestone', req: '等级 40 解锁（或购买通行证）',
+        combo: 'Jam',
+        comboSummary: '放在 Jam 射程内，攻击附加减速效果（最高 20%，Boss 减弱）。',
+        desc: '喷洒发胶光环，高频持续伤害周围所有敌人。',
+        totalCost: 19950,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'area', label: '持续伤害' },
+          { key: 'dur', label: '持续(s)' },
+          { key: 'rate', label: '频率/秒' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 600, area: 5, dur: 1, rate: 4, range: 3.5, cd: 3 },
+          { lv: 2, cost: 1800, area: 8, dur: 2, rate: 4, range: 4, cd: 3 },
+          { lv: 3, cost: 3500, area: 14, dur: 3, rate: 4, range: 4.5, cd: 3 },
+          { lv: 4, cost: 5550, area: 20, dur: 4, rate: 4, range: 5, cd: 3 },
+          { lv: 5, cost: 8500, area: 28, dur: 5, rate: 4, range: 5.5, cd: 3 },
+        ],
+        primaryLabel: '区域伤害', primaryKey: 'area',
+        strategy: '射程比 Cupcake 短但伤害更高，建议放在 Cupcake 前方及拐角处。一旦放在 Jam 射程内，就能一边高频 AOE 一边大面积减速！',
+        trivia: '设定上是发型师，最早是在万圣节活动更新中推出但非活动限定的里程碑小熊。'
+      },
+
+      // Event Bears (4)
+      {
+        id: 'candy_corn', en: 'Candy Corn', zh: '玉米糖', emoji: '🌽',
+        cls: 'Summoner', shop: 'Event', req: '通关 Spooky Carnival Night（或通行证）',
+        combo: null,
+        desc: '在赛道上布置爆炸尖刺陷阱，无射程限制！',
+        totalCost: 16550,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'spk', label: '尖刺伤害' },
+          { key: 'exp', label: '爆炸伤害' },
+          { key: 'size', label: '爆炸半径' },
+          { key: 'lim', label: '上限' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 550, spk: 8, exp: 4, size: 4, lim: 5, cd: 5 },
+          { lv: 2, cost: 1000, spk: 16, exp: 8, size: 4.5, lim: 6, cd: 5 },
+          { lv: 3, cost: 2650, spk: 26, exp: 13, size: 5, lim: 7, cd: 5 },
+          { lv: 4, cost: 4850, spk: 56, exp: 28, size: 5.5, lim: 8, cd: 5 },
+          { lv: 5, cost: 7500, spk: 120, exp: 60, size: 6, lim: 8, cd: 5 },
+        ],
+        primaryLabel: '尖刺/爆炸', primaryKey: 'spk', formatPrimary: l => `${l.spk}+${l.exp}`,
+        strategy: '建议摆放在终点附近！这样前面的小熊先清怪，她就能安稳把尖刺叠到上限（8 个）用来兜底漏网之鱼。',
+        trivia: '全游第一只活动限定小熊（2022 万圣节），也是唯一没有 Range（射程）属性的小熊。'
+      },
+      {
+        id: 'eggnog', en: 'Eggnog', zh: '蛋奶酒', emoji: '🥛',
+        cls: 'Ranged', shop: 'Event', req: '通关 Festive Frenzy（或通行证）',
+        combo: null,
+        desc: '发射远程爆炸弹丸，造成高额直击与溅射伤害（Splash）。',
+        totalCost: 14775,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '直击伤害' },
+          { key: 'splash', label: '溅射' },
+          { key: 'size', label: '溅射半径' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 275, dmg: 6, splash: 3, size: 4, range: 7, cd: 2.75 },
+          { lv: 2, cost: 1250, dmg: 16, splash: 8, size: 5, range: 8, cd: 2.5 },
+          { lv: 3, cost: 2500, dmg: 30, splash: 15, size: 6, range: 10, cd: 2.25 },
+          { lv: 4, cost: 4000, dmg: 44, splash: 22, size: 7, range: 13, cd: 2 },
+          { lv: 5, cost: 6750, dmg: 70, splash: 35, size: 8, range: 15, cd: 1.85 },
+        ],
+        primaryLabel: '直击+溅射', primaryKey: 'dmg', formatPrimary: l => `${l.dmg}+${l.splash}`,
+        strategy: '射程优秀（7–15）且默认瞄准 Strong，满级爆炸范围半径高达 8，非常适合处理扎堆的强敌。',
+        trivia: '2022 圣诞活动小熊，在贝克街经营着一家烘焙坊，是全游第一只拥有 Splash 溅射属性的小熊。'
+      },
+      {
+        id: 'marshmallow', en: 'Marshmallow', zh: '棉花糖', emoji: '☁️',
+        cls: 'Ranged', shop: 'Event', req: '通关 Egg Hunt Heist（或通行证）',
+        combo: null,
+        desc: '全游最远射程狙击手！对生命值高于 50% 的敌人必定双倍暴击。',
+        totalCost: 16100,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '普通伤害' },
+          { key: 'crit', label: '暴击(HP>50%)' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 300, dmg: 4, crit: 8, range: 12, cd: 4 },
+          { lv: 2, cost: 1400, dmg: 10, crit: 20, range: 15, cd: 4 },
+          { lv: 3, cost: 2800, dmg: 20, crit: 40, range: 18, cd: 4 },
+          { lv: 4, cost: 4250, dmg: 35, crit: 70, range: 22, cd: 4 },
+          { lv: 5, cost: 7350, dmg: 60, crit: 120, range: 25, cd: 4 },
+        ],
+        primaryLabel: '暴击/射程', primaryKey: 'crit', formatPrimary: l => `${l.crit} (半血+)`,
+        strategy: '默认瞄准 Strong，配合 Bacon 可以覆盖几乎整张地图！建议搭配 Matcha+Bacon 缩减固定的 4 秒冷却，专门用来压低满血大怪与 Boss 血线。',
+        trivia: '2023 复活节活动小熊，拥有全游最长射程（12–25），也是唯一不需要叠加攻击次数就能触发暴击的小熊。'
+      },
+      {
+        id: 'popsicle', en: 'Popsicle', zh: '冰棍', emoji: '🍧',
+        cls: 'Pierce', shop: 'Event', req: '通关 Snow in the Sun（或通行证）',
+        combo: null,
+        desc: '全游唯一穿透职业！投掷回旋飞轮穿透敌人并在返回时再次造成伤害。',
+        totalCost: 14500,
+        columns: [
+          { key: 'cost', label: '费用' },
+          { key: 'dmg', label: '去程伤害' },
+          { key: 'ret', label: '回程伤害' },
+          { key: 'tt', label: '滞空(s)' },
+          { key: 'range', label: '射程' },
+          { key: 'cd', label: '冷却(s)' },
+        ],
+        levels: [
+          { lv: 1, cost: 350, dmg: 3, ret: 3, tt: 0.5, range: 4, cd: 2.5 },
+          { lv: 2, cost: 1350, dmg: 9, ret: 9, tt: 0.5, range: 5, cd: 2.3 },
+          { lv: 3, cost: 2750, dmg: 20, ret: 20, tt: 0.5, range: 6, cd: 2.15 },
+          { lv: 4, cost: 4050, dmg: 30, ret: 30, tt: 0.5, range: 7, cd: 1.85 },
+          { lv: 5, cost: 6000, dmg: 40, ret: 40, tt: 0.5, range: 8, cd: 1.5 },
+        ],
+        primaryLabel: '去/回伤害', primaryKey: 'dmg', formatPrimary: l => `${l.dmg}+${l.ret}`,
+        strategy: '务必摆放在直道尽头或长直线赛道旁，并将瞄准设为 Last/Far，让飞轮沿着直线穿透更多敌人并吃满回程二次伤害！',
+        trivia: '2023 夏日活动小熊，职业是救生员。原计划做成近战熊，后经官方 Discord 投票改为全游唯一的 Pierce（穿透）职业。'
+      }
+    ];
+
+    // Verified Combo Pairs
+    const COMBOS = [
+      {
+        a: 'bacon', b: 'matcha', title: '减冷却光环 (+Cooldown)', badge: '辅助黄金搭档',
+        effect: '将 Bacon（培根）放在 Matcha（抹茶）射程内，范围内的所有小熊除了获得 +射程 与 +伤害 外，还将额外获得 5%–15% 的冷却缩减（+Cooldown）！',
+        scaleNote: '双方均为 Lv.1 时减冷却 5%；双方均为 Lv.5 时最高减冷却 15%。'
+      },
+      {
+        a: 'mocha', b: 'starfruit', title: '升级折扣 (Discount)', badge: '经济发动机',
+        effect: '将 Starfruit（杨桃）放在 Mocha（摩卡）射程内，Mocha 范围内的所有其他小熊可享受 5%–15% 的升级软糖豆折扣！（不作用于 Mocha 与 Starfruit 自身）',
+        scaleNote: '双方均为 Lv.1 时折扣 5%；双方均为 Lv.5 时最高折扣 15%。'
+      },
+      {
+        a: 'flan', b: 'ube', title: '日食脉冲 (Eclipse)', badge: '状态叠加',
+        effect: '当 Flan（Light 光）与 Ube（Darkness 暗）同时作用于同一名敌人时，触发 Eclipse（日食）：融合二者伤害，继承较高持续时间与频率，并每秒释放伤害脉冲波及周围敌人！',
+        scaleNote: '建议并排放在赛道入口处最大化触发覆盖率。'
+      },
+      {
+        a: 'caviar', b: 'roquefort', title: '破甲暴击 (Critical)', badge: '高防克星',
+        effect: '将 Roquefort（洛克福奶酪）放在 Caviar（鱼子酱）射程内，Roquefort 每攻击固定次数即可打出一记双倍伤害且无视防御的暴击！',
+        scaleNote: '随 Caviar 等级提升，触发暴击所需攻击次数由 12 次（Lv.1）缩短至 8 次（Lv.5）。'
+      },
+      {
+        a: 'pineberry', b: 'waffle', title: '激光机器人 (Laser)', badge: '召唤升级',
+        effect: '将 Waffle（华夫饼）放在 Pineberry（白草莓）射程内，Waffle 召唤的机器人会解锁远程激光攻击，不再只能靠身体碰撞敌人！',
+        scaleNote: '双方均为 Lv.1 时激光伤害 1；双方均为 Lv.5 时激光伤害高达 28。'
+      },
+      {
+        a: 'jam', b: 'meringue', title: '持续减速 (Slow)', badge: '控场双雄',
+        effect: '将 Meringue（蛋白霜）放在 Jam（果酱）射程内，Meringue 的高频发胶光环将附带减速效果（对永久免疫敌人无效，对 Boss 效果减弱）。',
+        scaleNote: '双方均为 Lv.1 时减速 5%；双方均为 Lv.5 时最高减速 20%。'
+      },
+      {
+        a: 'pomegranate', b: 'gumball', title: '余烬灼烧 (Afterburn)', badge: '蜂蜜组合',
+        effect: '将 Gumball（泡泡糖）放在 Pomegranate（石榴）射程内，泡泡炸裂时会对目标及周围敌人额外施加 Afterburn 持续灼烧伤害！',
+        scaleNote: 'Pomegranate 等级决定余烬总伤：Lv.1=16 / Lv.2=45 / Lv.3=75 / Lv.4=100 / Lv.5=150。'
+      }
+    ];
+
+    // App State
+    const state = {
+      tab: 'catalog',
+      search: '',
+      cls: 'ALL',
+      shop: 'ALL',
+      comboOnly: false,
+      sort: 'default',
+      previewLv: 5,
+    };
+
+    const $ = (sel) => document.querySelector(sel);
+    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+
+    const getBear = (id) => BEARS.find(b => b.id === id);
+
+    // Format primary stat for a bear at given level
+    function getPrimaryStat(bear, lvObj) {
+      if (bear.formatPrimary) return bear.formatPrimary(lvObj);
+      return lvObj[bear.primaryKey];
+    }
+
+    // Filter + Sort Bears
+    function getFilteredBears() {
+      const q = state.search.trim().toLowerCase();
+      let list = BEARS.filter(b => {
+        if (state.cls !== 'ALL' && b.cls !== state.cls) return false;
+        if (state.shop !== 'ALL' && b.shop !== state.shop) return false;
+        if (state.comboOnly && !b.combo) return false;
+        if (q) {
+          const hay = [
+            b.en, b.zh, b.cls, CLASS_META[b.cls].zh,
+            b.shop, SHOP_META[b.shop].zh, b.req,
+            b.desc, b.strategy, b.trivia, b.combo || '', b.comboSummary || ''
+          ].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      switch (state.sort) {
+        case 'place_asc':
+          list = [...list].sort((a, b) => a.levels[0].cost - b.levels[0].cost);
+          break;
+        case 'total_asc':
+          list = [...list].sort((a, b) => a.totalCost - b.totalCost);
+          break;
+        case 'total_desc':
+          list = [...list].sort((a, b) => b.totalCost - a.totalCost);
+          break;
+        case 'range_desc':
+          list = [...list].sort((a, b) => (b.levels[4].range || 0) - (a.levels[4].range || 0));
+          break;
+        default:
+          break;
+      }
+      return list;
+    }
+
+    // Render Class Filter Chips
+    function renderClassFilters() {
+      const counts = { ALL: BEARS.length };
+      Object.keys(CLASS_META).forEach(c => counts[c] = BEARS.filter(b => b.cls === c).length);
+
+      const container = $('#class-filters');
+      const items = [
+        { id: 'ALL', label: `全部`, icon: '🍰', count: counts.ALL },
+        ...Object.entries(CLASS_META).map(([id, m]) => ({ id, label: `${m.zh} ${id}`, icon: m.icon, count: counts[id] }))
+      ];
+
+      container.innerHTML = items.map(item => {
+        const active = state.cls === item.id;
+        return `
+          <button type="button" data-cls="${item.id}"
+            class="px-3 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ${
+              active
+                ? 'bg-cocoa text-cream border-cocoa shadow-sm'
+                : 'bg-cream text-cocoaSoft border-[#E6CFC0] hover:bg-butter'
+            }">
+            <span>${item.icon}</span>
+            <span>${item.label}</span>
+            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${active ? 'bg-white/20 text-white' : 'bg-[#EFE0D3] text-cocoaSoft'}">${item.count}</span>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.cls = btn.dataset.cls;
+          renderClassFilters();
+          renderBears();
+        });
+      });
+    }
+
+    // Render Shop Filter Chips
+    function renderShopFilters() {
+      const container = $('#shop-filters');
+      const items = [
+        { id: 'ALL', label: '全部途径' },
+        ...Object.entries(SHOP_META).map(([id, m]) => ({ id, label: m.short }))
+      ];
+      container.innerHTML = items.map(item => {
+        const active = state.shop === item.id;
+        return `
+          <button type="button" data-shop="${item.id}"
+            class="px-2.5 py-1 rounded-full text-xs font-bold border transition ${
+              active
+                ? 'bg-strawberry text-white border-strawberry shadow-sm'
+                : 'bg-cream text-cocoaSoft border-[#E6CFC0] hover:bg-butter'
+            }">
+            ${item.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.shop = btn.dataset.shop;
+          renderShopFilters();
+          renderBears();
+        });
+      });
+    }
+
+    // Render Bears Card Grid
+    function renderBears() {
+      const filtered = getFilteredBears();
+      const grid = $('#bears-grid');
+      const empty = $('#empty-state');
+      const countEl = $('#result-count');
+
+      countEl.textContent = `当前展示 ${filtered.length} / ${BEARS.length} 只小熊（预览等级：Lv.${state.previewLv}）`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(bear => {
+        const cm = CLASS_META[bear.cls];
+        const sm = SHOP_META[bear.shop];
+        const lvObj = bear.levels[state.previewLv - 1];
+        const primaryVal = getPrimaryStat(bear, lvObj);
+        const rangeVal = lvObj.range !== undefined ? lvObj.range : '无限';
+        const cdVal = lvObj.cd !== undefined ? `${lvObj.cd}s` : '被动';
+
+        return `
+          <article data-bear-id="${bear.id}"
+            class="bear-card card-transition cursor-pointer bg-frosting rounded-3xl border-2 border-[#F0DFD3] hover:border-strawberry shadow-pastry hover:shadow-cardHover overflow-hidden flex flex-col">
+            <!-- Card Top Pastel Header -->
+            <div class="p-4 pb-3 flex items-start gap-3.5" style="background: linear-gradient(135deg, ${cm.accent} 0%, #FFFDFB 100%);">
+              <div class="w-14 h-14 rounded-2xl bg-white border-2 border-[#F0DFD3] shadow-sm flex items-center justify-center text-3xl shrink-0">
+                ${bear.emoji}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${cm.badge}">
+                    ${cm.icon} ${cm.zh} · ${bear.cls}
+                  </span>
+                  <span class="px-2 py-0.5 rounded-full text-[11px] font-bold border ${sm.badge}">
+                    ${sm.short}
+                  </span>
+                </div>
+                <h3 class="text-lg font-black text-cocoa leading-snug truncate">
+                  ${bear.zh} <span class="text-sm font-semibold text-cocoaSoft">${bear.en}</span>
+                </h3>
+                <p class="text-[11px] font-medium text-cocoaSoft/90 truncate mt-0.5">获取：${bear.req}</p>
+              </div>
+            </div>
+
+            <!-- Body -->
+            <div class="px-4 py-3 flex-1 flex flex-col justify-between gap-3">
+              <p class="text-xs sm:text-[13px] text-cocoaSoft leading-relaxed">
+                ${bear.desc}
+              </p>
+
+              <!-- Stats Mini Grid -->
+              <div class="grid grid-cols-3 gap-2 text-center">
+                <div class="bg-cream rounded-2xl p-2 border border-[#F0DFD3]">
+                  <div class="text-[10px] font-bold text-cocoaSoft/80">${bear.primaryLabel}</div>
+                  <div class="text-sm font-black text-cocoa mt-0.5 truncate">${primaryVal}</div>
+                </div>
+                <div class="bg-cream rounded-2xl p-2 border border-[#F0DFD3]">
+                  <div class="text-[10px] font-bold text-cocoaSoft/80">射程 Range</div>
+                  <div class="text-sm font-black text-cocoa mt-0.5">${rangeVal}</div>
+                </div>
+                <div class="bg-cream rounded-2xl p-2 border border-[#F0DFD3]">
+                  <div class="text-[10px] font-bold text-cocoaSoft/80">冷却 CD</div>
+                  <div class="text-sm font-black text-cocoa mt-0.5">${cdVal}</div>
+                </div>
+              </div>
+
+              <!-- Footer Row -->
+              <div class="pt-2.5 border-t border-[#F4E6DC] flex items-center justify-between gap-2 text-xs">
+                <div class="font-bold text-cocoaSoft">
+                  <span class="text-[11px]">Lv.${state.previewLv} 费用</span>
+                  <span class="text-cocoa font-black ml-1">${lvObj.cost.toLocaleString()}</span>
+                  <span class="text-[10px] opacity-70 ml-1">总 ${bear.totalCost.toLocaleString()}</span>
+                </div>
+                ${
+                  bear.combo
+                    ? `<span class="px-2 py-0.5 rounded-full bg-[#FFF0F6] text-berry border border-[#FFC2D9] font-bold text-[11px] shrink-0">✨ Combo: ${bear.combo}</span>`
+                    : `<span class="text-[11px] text-cocoaSoft/50 font-medium shrink-0">无组合技</span>`
+                }
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Attach click handlers for modal
+      grid.querySelectorAll('.bear-card').forEach(card => {
+        card.addEventListener('click', () => openModal(card.dataset.bearId));
+      });
+    }
+
+    // Open Detail Modal
+    function openModal(bearId) {
+      const bear = getBear(bearId);
+      if (!bear) return;
+      const cm = CLASS_META[bear.cls];
+      const sm = SHOP_META[bear.shop];
+
+      const headerCells = bear.columns.map(c => `<th class="px-3 py-2 text-left text-xs font-extrabold text-cocoa whitespace-nowrap">${c.label}</th>`).join('');
+      const rows = bear.levels.map(lv => `
+        <tr class="border-t border-[#F0DFD3] ${lv.lv === 5 ? 'bg-butter/60 font-bold' : 'hover:bg-cream/80'}">
+          <td class="px-3 py-2 text-xs font-black text-berry whitespace-nowrap">Lv.${lv.lv}</td>
+          ${bear.columns.map(c => {
+            let val = lv[c.key];
+            if (c.key === 'cost' && typeof val === 'number') val = val.toLocaleString();
+            return `<td class="px-3 py-2 text-xs text-cocoa whitespace-nowrap">${val}</td>`;
+          }).join('')}
+        </tr>
+      `).join('');
+
+      $('#modal-content').innerHTML = `
+        <div class="p-5 sm:p-7 space-y-5">
+          <!-- Top Bar -->
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex items-center gap-4">
+              <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl border-2 border-[#F0DFD3] shadow-sm flex items-center justify-center text-4xl sm:text-5xl shrink-0" style="background:${cm.accent};">
+                ${bear.emoji}
+              </div>
+              <div>
+                <div class="flex flex-wrap gap-1.5 mb-1.5">
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${cm.badge}">${cm.icon} ${cm.zh} · ${bear.cls}</span>
+                  <span class="px-2.5 py-0.5 rounded-full text-xs font-bold border ${sm.badge}">${sm.zh}</span>
+                </div>
+                <h2 id="modal-title" class="text-2xl sm:text-3xl font-black text-cocoa">
+                  ${bear.zh} <span class="text-lg font-semibold text-cocoaSoft">${bear.en}</span>
+                </h2>
+                <p class="text-xs font-semibold text-cocoaSoft mt-0.5">解锁方式：${bear.req} · 满级总花费：${bear.totalCost.toLocaleString()} Gumdrops</p>
+              </div>
+            </div>
+            <button id="close-modal-btn" type="button" aria-label="关闭详情" class="w-9 h-9 rounded-full bg-cream hover:bg-berry hover:text-white border border-[#E6CFC0] text-cocoaSoft flex items-center justify-center text-lg font-bold transition shrink-0">✕</button>
+          </div>
+
+          <p class="text-sm text-cocoaSoft bg-cream rounded-2xl p-3.5 border border-[#F0DFD3] leading-relaxed">
+            ${bear.desc}
+          </p>
+
+          <!-- Level 1-5 Stats Table -->
+          <div>
+            <h3 class="text-sm font-black text-cocoa mb-2">📊 Lv.1–Lv.5 完整属性表</h3>
+            <div class="overflow-x-auto rounded-2xl border border-[#F0DFD3] bg-white">
+              <table class="w-full text-left border-collapse">
+                <thead class="bg-[#FFF3E6]">
+                  <tr>
+                    <th class="px-3 py-2 text-xs font-extrabold text-cocoa">等级</th>
+                    ${headerCells}
+                  </tr>
+                </thead>
+                <tbody>${rows}</tbody>
+              </table>
+            </div>
+            ${bear.dataNote ? `<p class="text-[11px] text-cocoaSoft/80 mt-1.5">${bear.dataNote}</p>` : ''}
+          </div>
+
+          <!-- Combo Highlight -->
+          ${bear.combo ? `
+            <div class="rounded-2xl p-4 bg-gradient-to-r from-[#FFF0F6] to-[#FFF7ED] border border-[#FFC2D9]">
+              <div class="text-xs font-black text-berry mb-1">✨ 组合技搭档：${bear.combo}</div>
+              <p class="text-xs sm:text-sm text-cocoa leading-relaxed">${bear.comboSummary}</p>
+            </div>
+          ` : ''}
+
+          <!-- Strategy & Trivia -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div class="rounded-2xl p-4 bg-[#EEFBF3] border border-[#B4E8CB]">
+              <div class="text-xs font-black text-[#267347] mb-1">🧭 实战搭配建议</div>
+              <p class="text-xs text-cocoa leading-relaxed">${bear.strategy}</p>
+            </div>
+            <div class="rounded-2xl p-4 bg-[#F6F1FF] border border-[#D8C5FA]">
+              <div class="text-xs font-black text-[#5B3CA6] mb-1">💡 趣味冷知识</div>
+              <p class="text-xs text-cocoa leading-relaxed">${bear.trivia}</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      $('#bear-modal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+      $('#close-modal-btn').addEventListener('click', closeModal);
+    }
+
+    function closeModal() {
+      $('#bear-modal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    // Render Combos Tab
+    function renderCombos() {
+      $('#combos-grid').innerHTML = COMBOS.map(c => {
+        const a = getBear(c.a);
+        const b = getBear(c.b);
+        return `
+          <div class="bg-frosting rounded-3xl border-2 border-[#F0DFD3] shadow-pastry p-5 flex flex-col gap-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-[#FFF0F6] text-berry border border-[#FFC2D9]">${c.badge}</span>
+              <h3 class="text-base font-black text-cocoa">${c.title}</h3>
+            </div>
+            <div class="flex items-center justify-center gap-4 py-2">
+              <button type="button" data-open-bear="${a.id}" class="flex-1 flex flex-col items-center p-3 rounded-2xl bg-cream hover:bg-butter border border-[#E6CFC0] transition">
+                <span class="text-3xl">${a.emoji}</span>
+                <span class="text-xs font-black text-cocoa mt-1">${a.zh}</span>
+                <span class="text-[11px] text-cocoaSoft">${a.en}</span>
+              </button>
+              <div class="text-xl font-black text-berry">+</div>
+              <button type="button" data-open-bear="${b.id}" class="flex-1 flex flex-col items-center p-3 rounded-2xl bg-cream hover:bg-butter border border-[#E6CFC0] transition">
+                <span class="text-3xl">${b.emoji}</span>
+                <span class="text-xs font-black text-cocoa mt-1">${b.zh}</span>
+                <span class="text-[11px] text-cocoaSoft">${b.en}</span>
+              </button>
+            </div>
+            <p class="text-xs sm:text-sm text-cocoaSoft leading-relaxed">${c.effect}</p>
+            <div class="text-[11px] font-semibold text-[#267347] bg-[#EEFBF3] border border-[#B4E8CB] rounded-xl px-3 py-2">
+              📈 成长曲线：${c.scaleNote}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      $$('[data-open-bear]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.openBear));
+      });
+    }
+
+    // Render Guide Charts
+    function renderGuideCharts() {
+      // Class Distribution
+      const classCounts = Object.entries(CLASS_META).map(([cls, meta]) => ({
+        cls, meta, count: BEARS.filter(b => b.cls === cls).length
+      })).sort((a, b) => b.count - a.count);
+
+      $('#class-chart').innerHTML = classCounts.map(item => {
+        const pct = Math.round((item.count / 6) * 100);
+        return `
+          <div class="space-y-1">
+            <div class="flex justify-between text-xs font-bold text-cocoa">
+              <span>${item.meta.icon} ${item.meta.zh} (${item.cls})</span>
+              <span>${item.count} 只</span>
+            </div>
+            <div class="h-3.5 rounded-full bg-cream border border-[#F0DFD3] overflow-hidden">
+              <div class="h-full rounded-full transition-all duration-500" style="width:${pct}%; background:${item.meta.bar};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Total Cost Chart
+      const sortedCost = [...BEARS].sort((a, b) => b.totalCost - a.totalCost);
+      const maxCost = sortedCost[0].totalCost;
+
+      $('#cost-chart').innerHTML = sortedCost.map(b => {
+        const pct = Math.round((b.totalCost / maxCost) * 100);
+        const cm = CLASS_META[b.cls];
+        return `
+          <div class="flex items-center gap-3 text-xs">
+            <button type="button" data-cost-bear="${b.id}" class="w-36 sm:w-44 shrink-0 text-left font-bold text-cocoa hover:text-berry truncate transition">
+              ${b.emoji} ${b.zh} <span class="text-cocoaSoft font-medium">(${b.en})</span>
+            </button>
+            <div class="flex-1 h-4 rounded-full bg-cream border border-[#F0DFD3] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background:${cm.bar};"></div>
+            </div>
+            <span class="w-16 text-right font-black text-cocoa shrink-0">${b.totalCost.toLocaleString()}</span>
+          </div>
+        `;
+      }).join('');
+
+      $$('[data-cost-bear]').forEach(btn => {
+        btn.addEventListener('click', () => openModal(btn.dataset.costBear));
+      });
+    }
+
+    // Tab Switching
+    function setTab(tab) {
+      state.tab = tab;
+      ['catalog', 'combos', 'guide'].forEach(t => {
+        $(`#view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      $$('.tab-btn').forEach(btn => {
+        const active = btn.dataset.tab === tab;
+        btn.className = active
+          ? 'tab-btn px-4 py-2 rounded-full text-sm font-bold transition shadow-pill bg-berry text-white'
+          : 'tab-btn px-4 py-2 rounded-full text-sm font-bold transition shadow-pill bg-frosting text-cocoaSoft border border-[#EAD4C3] hover:bg-butter';
+      });
+    }
+
+    // Reset Filters
+    function resetFilters() {
+      state.search = '';
+      state.cls = 'ALL';
+      state.shop = 'ALL';
+      state.comboOnly = false;
+      state.sort = 'default';
+      $('#search-input').value = '';
+      $('#clear-search').classList.add('hidden');
+      $('#combo-only-toggle').checked = false;
+      $('#sort-select').value = 'default';
+      renderClassFilters();
+      renderShopFilters();
+      renderBears();
+    }
+
+    // Initialize Event Listeners
+    function init() {
+      // Update Combos tab count cleanly (7 verified pairs!)
+      const comboTabBtn = document.querySelector('.tab-btn[data-tab="combos"]');
+      if (comboTabBtn) comboTabBtn.textContent = `✨ 组合技图鉴 (${COMBOS.length} 对)`;
+      // Sync KPI count for combos
+      const kpiCards = $$('header .text-caramel');
+      if (kpiCards[0]) kpiCards[0].textContent = COMBOS.length;
+
+      $$('.tab-btn').forEach(btn => btn.addEventListener('click', () => setTab(btn.dataset.tab)));
+
+      const searchInput = $('#search-input');
+      const clearBtn = $('#clear-search');
+      searchInput.addEventListener('input', (e) => {
+        state.search = e.target.value;
+        clearBtn.classList.toggle('hidden', !state.search);
+        renderBears();
+      });
+      clearBtn.addEventListener('click', () => {
+        state.search = '';
+        searchInput.value = '';
+        clearBtn.classList.add('hidden');
+        searchInput.focus();
+        renderBears();
+      });
+
+      $$('.lvl-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.previewLv = Number(btn.dataset.level);
+          $$('.lvl-btn').forEach(b => {
+            const active = Number(b.dataset.level) === state.previewLv;
+            b.className = active
+              ? 'lvl-btn px-2 py-1 rounded-xl text-xs font-bold transition bg-berry text-white shadow-sm'
+              : 'lvl-btn px-2 py-1 rounded-xl text-xs font-bold transition text-cocoaSoft hover:bg-butter';
+          });
+          renderBears();
+        });
+      });
+
+      $('#sort-select').addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderBears();
+      });
+
+      $('#combo-only-toggle').addEventListener('change', (e) => {
+        state.comboOnly = e.target.checked;
+        renderBears();
+      });
+
+      $('#reset-filters-btn').addEventListener('click', resetFilters);
+      $('#empty-reset-btn').addEventListener('click', resetFilters);
+
+      // Modal close on backdrop or Escape
+      $('#bear-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'bear-modal') closeModal();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeModal();
+      });
+
+      renderClassFilters();
+      renderShopFilters();
+      renderBears();
+      renderCombos();
+      renderGuideCharts();
+    }
+
+    window.addEventListener('DOMContentLoaded', init);
+  </script>
+</body>
+</html>
